@@ -707,8 +707,8 @@
     <string name="space_sent">Sent: %1$s</string>
     <string name="space_sent_empty"></string>
     <string name="space_failed">Could not send. Check the connection.</string>
-    <string name="space_weather_prompt">What's today's weather?</string>
-    <string name="space_schedule_prompt">What's on my schedule today?</string>
+    <string name="space_weather_prompt">What\'s today's weather?</string>
+    <string name="space_schedule_prompt">What\'s on my schedule today?</string>
     <string name="space_stocks_prompt">How is the Taiwan stock market today?</string>
     <string name="space_reminders_prompt">What reminders do I have?</string>
     <!-- A switch in Settings. -->
