@@ -2,16 +2,17 @@
 <!-- Brand world: near-black stage, brand-blue accent, traffic-light status.
      Must stay in sync with the banner / social preview (#6EB4FF). -->
 <resources>
-    <color name="bg">#101014</color>
-    <color name="surface">#1B1D24</color>
-    <color name="surface_hi">#262932</color>
-    <color name="line">#2C2F3A</color>
+    <color name="bg">#050914</color>
+    <color name="surface">#141C38</color>
+    <color name="surface_hi">#1E2A52</color>
+    <color name="line">#33477E</color>
     <color name="accent">#6EB4FF</color>
     <color name="accent_ink">#0A1626</color>
     <color name="ink">#F2F3F5</color>
-    <color name="ink_dim">#9BA0AE</color>
-    <color name="ink_faint">#9BA0AE</color>
+    <color name="ink_dim">#B9C4E4</color>
+    <color name="ink_faint">#B9C4E4</color>
     <color name="ok">#4ADE80</color>
     <color name="warn">#FBBF24</color>
     <color name="bad">#F87171</color>
+    <color name="space_pink">#FF3F8F</color>
 </resources>

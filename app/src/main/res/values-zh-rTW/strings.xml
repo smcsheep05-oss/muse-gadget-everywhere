@@ -530,6 +530,19 @@
     <string name="standby_next">下一個鬧鐘：%1$s</string>
     <string name="standby_call">正在與 Muse 通話：麥克風已開啟</string>
     <string name="standby_open">待機畫面</string>
+    <!-- L space theme quick buttons -->
+    <string name="space_weather">天氣</string>
+    <string name="space_schedule">行程</string>
+    <string name="space_stocks">台股</string>
+    <string name="space_reminders">提醒</string>
+    <string name="space_talk">按一下說話</string>
+    <string name="space_sent">已送出：%1$s</string>
+    <string name="space_sent_empty"></string>
+    <string name="space_failed">送不出去，請檢查連線。</string>
+    <string name="space_weather_prompt">今天天氣如何？</string>
+    <string name="space_schedule_prompt">我今天的行程是什麼？</string>
+    <string name="space_stocks_prompt">今天台股表現如何？</string>
+    <string name="space_reminders_prompt">我有哪些提醒？</string>
     <string name="standby_no_card">不要在待機畫面保留 Muse 的最後一張卡片</string>
 
     <!-- SelfTest -->

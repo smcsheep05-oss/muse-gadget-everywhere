@@ -71,7 +71,8 @@ class ControlActivity : Activity() {
         val wide = resources.configuration.screenWidthDp >= 840
         val root = LinearLayout(this).apply {
             orientation = if (wide) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
-            setBackgroundColor(getColor(R.color.bg))
+            // Transparent: the L 太空 starfield sits behind it in the inset frame.
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
             setPadding(dp(if (wide) 40 else 16), dp(if (wide) 24 else 8), dp(if (wide) 40 else 16), dp(if (wide) 24 else 8))
         }
         val sidebar = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -139,7 +140,8 @@ class ControlActivity : Activity() {
         }
         val insetFrame = android.widget.FrameLayout(this).apply {
             fitsSystemWindows = true
-            setBackgroundColor(getColor(R.color.bg))
+            setBackgroundColor(android.graphics.Color.rgb(3, 6, 24))
+            addView(StarfieldView(this@ControlActivity), android.widget.FrameLayout.LayoutParams(-1, -1))
             addView(root, android.widget.FrameLayout.LayoutParams(-1, -1))
         }
         setContentView(insetFrame)
@@ -191,6 +193,22 @@ class ControlActivity : Activity() {
         return edit
     }
     private fun home() {
+        // L 太空版面 hero: big clock, quick buttons, glowing talk button.
+        content.addView(android.widget.TextClock(this).apply {
+            tag = "space_clock"
+            includeFontPadding = false
+            textSize = 64f
+            typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
+            setTextColor(android.graphics.Color.WHITE)
+            setShadowLayer(dp(18).toFloat(), 0f, 0f, android.graphics.Color.rgb(124, 58, 237))
+        })
+        val sent = text(R.string.space_sent_empty).apply { tag = "space_feedback"; visibility = View.GONE }
+        content.addView(SpaceTheme.quickBar(this) { message ->
+            sent.text = message; sent.visibility = View.VISIBLE
+        }.apply {
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) }
+        })
+        content.addView(sent.apply { setPadding(0, dp(8), 0, dp(4)) })
         heading(R.string.home_title, R.string.home_intro)
         val statusPanel = Ui.card(this)
         homeState = Ui.bodyText(this, 22f).apply { Ui.run { breakBetweenPhrases() } }.also { statusPanel.addView(it) }

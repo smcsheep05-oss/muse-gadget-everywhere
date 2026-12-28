@@ -698,6 +698,19 @@
     <string name="standby_call">On a call with Muse: the microphone is on</string>
     <!-- On Home. short: button label -->
     <string name="standby_open">Standby screen</string>
+    <!-- L space theme quick buttons -->
+    <string name="space_weather">Weather</string>
+    <string name="space_schedule">Schedule</string>
+    <string name="space_stocks">Stocks</string>
+    <string name="space_reminders">Reminders</string>
+    <string name="space_talk">Tap to talk</string>
+    <string name="space_sent">Sent: %1$s</string>
+    <string name="space_sent_empty"></string>
+    <string name="space_failed">Could not send. Check the connection.</string>
+    <string name="space_weather_prompt">What's today's weather?</string>
+    <string name="space_schedule_prompt">What's on my schedule today?</string>
+    <string name="space_stocks_prompt">How is the Taiwan stock market today?</string>
+    <string name="space_reminders_prompt">What reminders do I have?</string>
     <!-- A switch in Settings. -->
     <string name="standby_no_card">Don\'t keep Muse\'s last card on the standby screen</string>
 

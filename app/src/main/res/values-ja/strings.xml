@@ -530,6 +530,19 @@
     <string name="standby_next">次のアラーム：%1$s</string>
     <string name="standby_call">Muse と通話中：マイクはオンです</string>
     <string name="standby_open">待機画面</string>
+    <!-- L space theme quick buttons -->
+    <string name="space_weather">天気</string>
+    <string name="space_schedule">予定</string>
+    <string name="space_stocks">台湾株</string>
+    <string name="space_reminders">リマインダー</string>
+    <string name="space_talk">タップして話す</string>
+    <string name="space_sent">送信済み：%1$s</string>
+    <string name="space_sent_empty"></string>
+    <string name="space_failed">送信できません。接続を確認してください。</string>
+    <string name="space_weather_prompt">今日の天気は？</string>
+    <string name="space_schedule_prompt">今日の予定は？</string>
+    <string name="space_stocks_prompt">今日の台湾株はどうですか？</string>
+    <string name="space_reminders_prompt">リマインダーはありますか？</string>
     <string name="standby_no_card">Muse の最後のカードを待機画面に残さない</string>
 
     <!-- SelfTest -->

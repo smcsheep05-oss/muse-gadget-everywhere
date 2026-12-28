@@ -47,8 +47,10 @@ object LastCard {
     }
 }
 
-/** Clock, date, next alarm, connection and Muse's latest card on black. It wanders a little every minute, so that nothing burns into the display. */
-class StandbyView(context: Context) : FrameLayout(context) {
+/** L 太空版面: clock, date, next alarm, connection and Muse's latest card over a starfield,
+ *  with quick buttons and a glowing talk button when [interactive]. The clock column still
+ *  wanders a little every minute, so that nothing burns into the display. */
+class StandbyView(context: Context, private val interactive: Boolean = true) : FrameLayout(context) {
     private val column = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private val clock = TextClock(context).apply { tag = "standby_clock"; setTextColor(context.getColor(R.color.ink)); includeFontPadding = false }
     private fun line(name: String, size: Float, color: Int, lines: Int) = TextView(context).apply {
@@ -64,8 +66,14 @@ class StandbyView(context: Context) : FrameLayout(context) {
     private val clockPaint = android.text.TextPaint()
     private val tick = object : Runnable { override fun run() { refresh(); postDelayed(this, 5000) } }
 
+    /** The quick/talk bar, so the activity can let its touches through instead of ending. */
+    internal var quickBar: LinearLayout? = null
+        private set
+    private val feedback = line("standby_feedback", 15f, R.color.accent, 1)
+
     init {
-        setBackgroundColor(android.graphics.Color.BLACK)
+        setBackgroundColor(android.graphics.Color.rgb(3, 6, 24))
+        addView(StarfieldView(context), LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         val date = TextClock(context).apply {
             val pattern = DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEMMMMd")
             format12Hour = pattern; format24Hour = pattern
@@ -74,6 +82,21 @@ class StandbyView(context: Context) : FrameLayout(context) {
         for (view in listOf(clock, date, alarm, microphone, title, body, connection)) column.addView(view)
         title.setPadding(0, context.dp(20), 0, 0)
         addView(column, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
+        if (interactive) {
+            val bar = SpaceTheme.quickBar(context) { text ->
+                feedback.text = text; feedback.visibility = View.VISIBLE
+            }
+            quickBar = bar
+            val dock = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+            feedback.visibility = View.GONE
+            dock.addView(feedback)
+            dock.addView(bar)
+            addView(dock, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
+                gravity = android.view.Gravity.BOTTOM
+                val edge = context.dp(EDGE_DP)
+                setMargins(edge, 0, edge, edge)
+            })
+        }
     }
 
     /** At most three quarters of the width, so that it has somewhere to go, and as many lines of the card as the height allows. */
@@ -124,7 +147,9 @@ class StandbyView(context: Context) : FrameLayout(context) {
     private fun place(minute: Long = System.currentTimeMillis() / 60_000) {
         val edge = context.dp(EDGE_DP)
         column.translationX = (edge + wander(minute, 7, width - column.width - 2 * edge)).toFloat()
-        column.translationY = (edge + wander(minute, 11, height - column.height - 2 * edge)).toFloat()
+        // Keep clear of the bottom quick/talk dock when it is shown.
+        val dock = if (interactive) context.dp(200) else 0
+        column.translationY = (edge + wander(minute, 11, height - column.height - dock - 2 * edge)).toFloat()
     }
 
     companion object {
@@ -140,10 +165,13 @@ class StandbyView(context: Context) : FrameLayout(context) {
 
 /** The standby screen from the home page. Any press ends it. */
 class StandbyActivity : Activity() {
+    private lateinit var standby: StandbyView
+
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        setContentView(StandbyView(this))
+        standby = StandbyView(this)
+        setContentView(standby)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -158,14 +186,23 @@ class StandbyActivity : Activity() {
         }
     }
 
-    /** On the release, so that it does not reach the screen below. The volume stays the volume. */
+    /** On the release, so that it does not reach the screen below. The volume stays the volume,
+     *  and the quick/talk buttons keep their own keys and touches. */
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode in listOf(KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_VOLUME_MUTE)) return super.dispatchKeyEvent(event)
+        if (currentFocus is android.widget.Button) return super.dispatchKeyEvent(event)
         if (event.action == KeyEvent.ACTION_UP) finish()
         return true
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        val bar = standby.quickBar
+        if (bar != null) {
+            val at = IntArray(2); bar.getLocationOnScreen(at)
+            val inside = event.rawX >= at[0] && event.rawX <= at[0] + bar.width &&
+                event.rawY >= at[1] && event.rawY <= at[1] + bar.height
+            if (inside) return super.dispatchTouchEvent(event)
+        }
         if (event.actionMasked == MotionEvent.ACTION_UP) finish()
         return true
     }
@@ -177,6 +214,6 @@ class StandbyDream : DreamService() {
         super.onAttachedToWindow()
         isInteractive = false
         isFullscreen = true
-        setContentView(StandbyView(this))
+        setContentView(StandbyView(this, interactive = false))
     }
 }
